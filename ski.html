@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aftellen naar Saalbach</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500;700;800&family=Chivo:wght@400;600&display=swap">
+<style>
+  :root {
+    --ground: #E9EEF3;
+    --surface: #FBFDFE;
+    --ink: #0F2336;
+    --ink-soft: #4C6377;
+    --accent: #0B6E9E;
+    --hot: #DD5B22;
+    --line: #C6D4E0;
+    --glow: rgba(11, 110, 158, 0.10);
+  }
+  :root:not([data-theme="light"]) {
+    color-scheme: light dark;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --ground: #0A1624;
+      --surface: #12212F;
+      --ink: #E9F2F9;
+      --ink-soft: #8FA6BA;
+      --accent: #5FC4E8;
+      --hot: #FF7E44;
+      --line: #22384C;
+      --glow: rgba(95, 196, 232, 0.13);
+    }
+  }
+  :root[data-theme="dark"] {
+    --ground: #0A1624;
+    --surface: #12212F;
+    --ink: #E9F2F9;
+    --ink-soft: #8FA6BA;
+    --accent: #5FC4E8;
+    --hot: #FF7E44;
+    --line: #22384C;
+    --glow: rgba(95, 196, 232, 0.13);
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--ground);
+    background-image: radial-gradient(90% 60% at 50% 0%, var(--glow), transparent 70%);
+    color: var(--ink);
+    font-family: "Chivo", "Helvetica Neue", Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  .page {
+    max-width: 900px;
+    margin: 0 auto;
+    padding-inline: 20px;
+    padding-block: 48px 56px;
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+  }
+
+  .eyebrow {
+    margin: 0 0 10px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  h1 {
+    margin: 0;
+    font-family: "Big Shoulders Display", "Haettenschweiler", "Arial Narrow", sans-serif;
+    font-weight: 800;
+    font-size: clamp(46px, 11vw, 92px);
+    line-height: 0.92;
+    letter-spacing: 0.005em;
+    text-transform: uppercase;
+    text-wrap: balance;
+  }
+  h1 em { font-style: normal; color: var(--hot); }
+  .lede {
+    margin: 14px 0 0;
+    max-width: 52ch;
+    color: var(--ink-soft);
+    font-size: 17px;
+  }
+
+  .clock {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+  }
+  .unit {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    padding: 18px 8px 12px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .unit .num {
+    font-family: "Big Shoulders Display", "Haettenschweiler", "Arial Narrow", sans-serif;
+    font-weight: 700;
+    font-size: clamp(50px, 13vw, 104px);
+    line-height: 0.86;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.01em;
+  }
+  .unit.sec .num { color: var(--hot); }
+  .unit .lab {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+  .sub {
+    margin: -26px 0 0;
+    font-size: 14px;
+    color: var(--ink-soft);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .slope { display: flex; flex-direction: column; gap: 10px; }
+  .slope svg { display: block; width: 100%; height: auto; max-width: 100%; }
+  .slope-labels {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+  .slope-labels span:last-child { color: var(--accent); text-align: right; }
+
+  .facts {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2px;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    padding-block: 20px;
+    margin: 0;
+  }
+  .facts > div { display: grid; grid-template-rows: auto auto; align-content: start; gap: 2px; }
+  .facts dt {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+  .facts dd {
+    margin: 0;
+    font-family: "Big Shoulders Display", "Haettenschweiler", "Arial Narrow", sans-serif;
+    font-weight: 700;
+    font-size: 27px;
+    line-height: 1.1;
+    text-transform: uppercase;
+  }
+  .facts dd small {
+    display: block;
+    font-family: "Chivo", Arial, sans-serif;
+    font-weight: 400;
+    font-size: 13px;
+    text-transform: none;
+    color: var(--ink-soft);
+    letter-spacing: 0;
+  }
+
+  footer {
+    font-size: 13px;
+    color: var(--ink-soft);
+  }
+
+  @media (max-width: 620px) {
+    .clock { grid-template-columns: repeat(2, 1fr); }
+    .facts { grid-template-columns: repeat(2, 1fr); gap: 18px 12px; }
+    .sub { margin-top: -20px; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header>
+    <p class="eyebrow">Skicircus Saalbach Hinterglemm · Oostenrijk</p>
+    <h1>Nog even, dan staan we <em>boven</em></h1>
+    <p class="lede">Woensdag 3 februari 2027 gaan Simon, Mark en Aad de Glemmtal in. Tot die tijd telt deze klok af.</p>
+  </header>
+
+  <section class="clock" aria-label="Aftellen tot 3 februari 2027" aria-live="polite">
+    <div class="unit"><span class="num" id="d">—</span><span class="lab">dagen</span></div>
+    <div class="unit"><span class="num" id="h">—</span><span class="lab">uren</span></div>
+    <div class="unit"><span class="num" id="m">—</span><span class="lab">minuten</span></div>
+    <div class="unit sec"><span class="num" id="s">—</span><span class="lab">seconden</span></div>
+  </section>
+
+  <p class="sub" id="sub">Aan het rekenen…</p>
+
+  <section class="slope" aria-hidden="true">
+    <svg viewBox="-14 -46 1076 212" role="img">
+      <path id="ridge" d="M 0 138 L 180 118 L 340 96 L 520 88 L 660 56 L 820 44 L 1000 14"
+            fill="none" stroke="var(--line)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"></path>
+      <path id="ridgeDone" d="M 0 138 L 180 118 L 340 96 L 520 88 L 660 56 L 820 44 L 1000 14"
+            fill="none" stroke="var(--accent)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"></path>
+      <g id="flag">
+        <line x1="1000" y1="14" x2="1000" y2="-30" stroke="var(--accent)" stroke-width="3"></line>
+        <path d="M 1000 -30 L 1044 -19 L 1000 -8 Z" fill="var(--hot)"></path>
+      </g>
+      <circle id="marker" cx="0" cy="138" r="9" fill="var(--hot)" stroke="var(--ground)" stroke-width="4"></circle>
+    </svg>
+    <div class="slope-labels">
+      <span>3 feb 2026</span>
+      <span>3 feb 2027 · Hinterglemm</span>
+    </div>
+  </section>
+
+  <dl class="facts">
+    <div><dt>Bestemming</dt><dd>Saalbach<small>Hinterglemm, 1.003 m</small></dd></div>
+    <div><dt>Crew</dt><dd>Drie man<small>Simon, Mark &amp; Aad</small></dd></div>
+    <div><dt>Pistes</dt><dd>270 km<small>70 liften in de Skicircus</small></dd></div>
+    <div><dt>Hoogste punt</dt><dd>2.096 m<small>Schattberg Westgipfel</small></dd></div>
+  </dl>
+
+  <footer>
+    <p>Afgeteld tot woensdag 3 februari 2027, 00:00 uur Midden-Europese tijd.</p>
+  </footer>
+
+</div>
+
+<script>
+(function () {
+  var target = Date.UTC(2027, 1, 2, 23, 0, 0); // 3 februari 2027, 00:00 CET
+  var start = Date.UTC(2026, 1, 2, 23, 0, 0);  // 3 februari 2026: begin van de laatste twaalf maanden
+  var span = target - start;
+
+  var elD = document.getElementById('d');
+  var elH = document.getElementById('h');
+  var elM = document.getElementById('m');
+  var elS = document.getElementById('s');
+  var sub = document.getElementById('sub');
+  var ridgeDone = document.getElementById('ridgeDone');
+  var marker = document.getElementById('marker');
+  var total = ridgeDone.getTotalLength();
+  ridgeDone.setAttribute('stroke-dasharray', total);
+
+  function pad(n) { return n < 10 ? '0' + n : String(n); }
+
+  function tick() {
+    var left = target - Date.now();
+
+    if (left <= 0) {
+      elD.textContent = elH.textContent = elM.textContent = elS.textContent = '0';
+      sub.textContent = 'Het is zover — sneeuw, Saalbach, gaan.';
+      ridgeDone.setAttribute('stroke-dashoffset', 0);
+      var end = ridgeDone.getPointAtLength(total);
+      marker.setAttribute('cx', end.x);
+      marker.setAttribute('cy', end.y);
+      return;
+    }
+
+    var sec = Math.floor(left / 1000);
+    var days = Math.floor(sec / 86400);
+    var hours = Math.floor(sec % 86400 / 3600);
+    var mins = Math.floor(sec % 3600 / 60);
+    var secs = sec % 60;
+
+    elD.textContent = days;
+    elH.textContent = pad(hours);
+    elM.textContent = pad(mins);
+    elS.textContent = pad(secs);
+
+    var weeks = (left / 604800000).toFixed(1).replace('.', ',');
+    sub.textContent = 'Dat is ' + weeks + ' weken, of ' + (days + 1) + ' keer slapen.';
+
+    var done = Math.min(1, Math.max(0, (Date.now() - start) / span));
+    ridgeDone.setAttribute('stroke-dashoffset', total * (1 - done));
+    var p = ridgeDone.getPointAtLength(total * done);
+    marker.setAttribute('cx', p.x);
+    marker.setAttribute('cy', p.y);
+  }
+
+  tick();
+  setInterval(tick, 1000);
+})();
+</script>
+</body>
+</html>
